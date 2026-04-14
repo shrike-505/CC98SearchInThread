@@ -1,0 +1,126 @@
+/* 简单的悬浮面板样式 */
+#cc98-thread-search-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  height: 400px;
+  min-width: 250px;
+  min-height: 200px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  z-index: 99999;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  resize: both; /* 允许原生伸缩边缘 */
+}
+
+#cc98-search-header {
+  background: #1890ff;
+  color: white;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: move; /* 鼠标移上去变成移动图标 */
+  user-select: none; /* 防止拖拽时选中文字 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cc98-header-title {
+  pointer-events: none;
+}
+
+#cc98-minimize-btn {
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 4px;
+  opacity: 0.8;
+  font-weight: bold;
+}
+
+#cc98-minimize-btn:hover {
+  opacity: 1;
+}
+
+/* 最小化状态的面板 */
+#cc98-thread-search-panel.cc98-minimized {
+  height: auto !important;
+  min-height: 0 !important;
+  resize: none !important;
+}
+
+#cc98-thread-search-panel.cc98-minimized #cc98-search-body {
+  display: none !important;
+}
+
+#cc98-search-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1; /* 撑满剩余高度 */
+  min-height: 0;
+}
+
+#cc98-search-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+}
+
+#cc98-search-start, #cc98-search-end {
+  flex: 1;
+  width: 0;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  font-size: 12px;
+}
+
+#cc98-search-btn {
+  padding: 8px;
+  background: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#cc98-search-btn:hover {
+  background: #40a9ff;
+}
+
+#cc98-search-results {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 12px;
+  border-top: 1px solid #f0f0f0;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+.cc98-result-item {
+  padding: 8px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.cc98-result-link {
+  color: #1890ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cc98-result-content {
+  color: #666;
+  margin-top: 4px;
+  word-break: break-all;
+}

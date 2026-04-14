@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CC98 楼内搜索",
+  "version": "1.0",
+  "description": "在 CC98 论坛帖子内实现楼内字符串搜索",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.cc98.org/*",
+    "*://api.cc98.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.cc98.org/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["*://*.cc98.org/*"]
+    }
+  ]
+}
